@@ -1,5 +1,6 @@
 ---
 import { getImage } from 'astro:assets';
+import MediaFrame from './MediaFrame.astro';
 import type { HeroVideo } from '../types/heroVideo';
 
 interface Props {
@@ -9,26 +10,19 @@ interface Props {
 const { video } = Astro.props;
 const poster = await getImage({ src: video.poster, width: 760, format: 'webp', quality: 82 });
 ---
-<div class="relative">
-  <div
-    class="absolute -inset-12 rounded-full blur-3xl opacity-30 bg-[radial-gradient(closest-side,var(--flare),transparent)]"
-    aria-hidden="true"
-  ></div>
-  <div class="ss-media relative">
-    <video
-      class="block w-full h-auto"
-      width={video.width}
-      height={video.height}
-      poster={poster.src}
-      aria-label={video.label}
-      autoplay
-      muted
-      loop
-      playsinline
-      preload="auto"
-      data-hero-video
-    >
-      <source src={video.src} type={video.type} />
-    </video>
-  </div>
-</div>
+<MediaFrame>
+  <video
+    class="block w-full h-auto"
+    width={video.width}
+    height={video.height}
+    poster={poster.src}
+    aria-label={video.label}
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="auto"
+  >
+    <source src={video.src} type={video.type} />
+  </video>
+</MediaFrame>
