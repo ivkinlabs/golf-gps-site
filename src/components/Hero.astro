@@ -2,9 +2,8 @@
 import StoreButtons from './StoreButtons.astro';
 import StatReadout from './StatReadout.astro';
 import SectionHeading from './SectionHeading.astro';
-import ScreenshotFrame from './ScreenshotFrame.astro';
-import { HERO_STATS } from '../data/hero';
-import rangefinder from '../assets/screenshots/rangefinder.png';
+import HeroVideo from './HeroVideo.astro';
+import { HERO_STATS, HERO_VIDEO } from '../data/hero';
 ---
 <section class="ss-ground relative overflow-hidden pt-36 pb-20 lg:pt-44 lg:pb-28">
   <svg
@@ -44,17 +43,7 @@ import rangefinder from '../assets/screenshots/rangefinder.png';
 
       <div class="lg:col-span-5">
         <div class="mx-auto max-w-[320px] lg:max-w-[380px]">
-          <ScreenshotFrame
-            src={rangefinder}
-            alt="Golf GPS rangefinder showing 156 yards to pin on an aerial course view"
-            loading="eager"
-            sizes="(min-width: 1024px) 380px, 320px"
-          >
-            <span class="ss-glass-tag absolute -left-4 top-1/3 sm:-left-10">
-              <span class="h-1.5 w-1.5 rounded-full bg-volt" aria-hidden="true"></span>
-              Locked · 156 yd to pin
-            </span>
-          </ScreenshotFrame>
+          <HeroVideo video={HERO_VIDEO} />
         </div>
       </div>
     </div>
