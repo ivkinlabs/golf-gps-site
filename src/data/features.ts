@@ -105,7 +105,7 @@ export const FEATURES: readonly Feature[] = [
       {
         id: 'segments',
         label: 'Real distances',
-        body: 'Every leg from tee to green is measured and labelled on the map. Find out how far you really hit it.',
+        body: 'The distance from each shot to the next is measured and labelled on the map. Find out how far you really hit it.',
         readout: { value: '203 yd', label: 'Shot 2 to 3', tone: 'gold' },
         focus: { x: 8, y: 12, width: 52, height: 70 },
       },

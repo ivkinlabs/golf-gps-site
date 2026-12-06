@@ -1,5 +1,5 @@
 import { existsSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { FEATURES } from './features';
 import { EXTRAS } from './extras';
@@ -7,7 +7,11 @@ import { HERO_STATS, HERO_VIDEO } from './hero';
 
 const PUBLIC_DIR = join(import.meta.dirname, '../../public');
 const SCREENSHOT_DIR = join(import.meta.dirname, '../assets/screenshots');
-const APP_CAPTURES = ['rangefinder.png', 'round-summary.png', 'shot-tracker.png', 'stats.png'];
+
+function screenshotFile(screenshot: unknown): string {
+  const src = typeof screenshot === 'string' ? screenshot : (screenshot as { src: string }).src;
+  return basename(src).split('?')[0];
+}
 
 function siteText(): string[] {
   return [
@@ -35,8 +39,9 @@ describe('app claims', () => {
 });
 
 describe('app images', () => {
-  it('ships only the app captures as screenshots', () => {
-    expect(readdirSync(SCREENSHOT_DIR).sort()).toEqual([...APP_CAPTURES].sort());
+  it('ships no screenshot the features do not show', () => {
+    const shown = FEATURES.map((feature) => screenshotFile(feature.screenshot));
+    expect(readdirSync(SCREENSHOT_DIR).sort()).toEqual([...shown].sort());
   });
 
   it('serves the hero video from public', () => {

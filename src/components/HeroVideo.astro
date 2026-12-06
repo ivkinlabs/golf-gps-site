@@ -11,8 +11,17 @@ const { video } = Astro.props;
 const poster = await getImage({ src: video.poster, width: 760, format: 'webp', quality: 82 });
 ---
 <MediaFrame>
+  <img
+    class="hidden w-full h-auto motion-reduce:block"
+    src={poster.src}
+    width={video.width}
+    height={video.height}
+    alt={video.posterAlt}
+    loading="eager"
+    decoding="async"
+  />
   <video
-    class="block w-full h-auto"
+    class="block w-full h-auto motion-reduce:hidden"
     width={video.width}
     height={video.height}
     poster={poster.src}

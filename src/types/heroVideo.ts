@@ -7,4 +7,5 @@ export interface HeroVideo {
   height: number;
   poster: ImageMetadata;
   label: string;
+  posterAlt: string;
 }
