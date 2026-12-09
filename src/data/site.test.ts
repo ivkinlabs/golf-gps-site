@@ -36,15 +36,14 @@ describe('site identity', () => {
     expect(SMART_APP_BANNER).toBe('app-id=6762449303');
   });
 
-  it('links support from the nav and the footer, and does not link reviews', () => {
+  it('links support from the nav and the footer, and keeps the reviews section', () => {
     expect(NAV_LINKS.map((link) => link.href)).toContain('/support/');
+    expect(NAV_LINKS.map((link) => link.href)).toContain('/#testimonials');
     expect(HELP_LINKS.map((link) => link.href)).toEqual([
       '/support/',
       '/privacy-policy/',
       '/terms-of-service/',
     ]);
-    const hrefs = [...NAV_LINKS, ...HELP_LINKS].map((link) => link.href);
-    expect(hrefs.some((href) => href.includes('testimonial'))).toBe(false);
   });
 
   it('ships the official badge and a 1200 by 630 social image', () => {
