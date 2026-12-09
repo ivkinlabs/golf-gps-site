@@ -1,0 +1,83 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import {
+  APP_NAME,
+  BRAND_HOME_URL,
+  OPERATOR,
+  PRO_ANNUAL_USD,
+  PRO_MONTHLY_USD,
+  SUPPORT_EMAIL,
+} from '../data/site';
+---
+<LegalPage
+  pageTitle={`Support · ${APP_NAME}`}
+  description={`Help for ${APP_NAME}: GPS distances, the scorecard, Golf GPS Pro, restoring a purchase, and cancelling. Email ${SUPPORT_EMAIL}.`}
+  title="Support"
+  accent="for your round."
+  lastUpdated="December 9, 2026"
+  eyebrow="Help"
+>
+  <p>
+    {APP_NAME} is the on-course app from SundayStroke, made by {OPERATOR}. This page is the support contact for the app. Write to <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> and a person will read it.
+  </p>
+  <p>
+    The <a href={BRAND_HOME_URL}>SundayStroke home</a> covers the other apps, including Tracer. This site is only the GPS and scorecard app.
+  </p>
+
+  <h2>GPS distances</h2>
+  <p>
+    Open the app at the course and it shows yardage to the green on a satellite map of the hole. You can switch yards and meters in settings. Drag the target to plan a shot and the app shows the distance to the target and the distance left to the pin. If the pin is in the wrong place, long-press it and drag it.
+  </p>
+  <p>
+    Distances are estimates from your phone’s location and the course map. They can be off when the GPS fix is weak or the flag has moved. They are a help while you play, not a surveying tool.
+  </p>
+  <p>
+    The app needs Location permission. It may keep using location while a round is on the Lock Screen, even if the app is not open, and that can use more battery. The last 10 courses are saved on your phone, so a round can continue with no signal. Courses near you are listed from the course service, closest first.
+  </p>
+
+  <h2>The scorecard</h2>
+  <p>
+    Enter strokes as you walk. The card keeps the total and the score against par, including the front and back. There is no account to create and no password. Every round saves on your iPhone or iPad. You can share a finished round as an image from the share sheet.
+  </p>
+  <p>
+    Once a course is on your phone, you can keep scoring without a connection. Range mode skips the card if you only want yardage.
+  </p>
+
+  <h2>Golf GPS Pro</h2>
+  <p>
+    The download is free. GPS yardage, the scorecard, round history, and sharing a round image stay free, with no ads.
+  </p>
+  <p>
+    Golf GPS Pro is an optional auto-renewable subscription. It adds an estimated handicap and its trend, stats across your rounds, and shot tracking. On the United States App Store, Pro is {PRO_MONTHLY_USD} a month or {PRO_ANNUAL_USD} a year. Apple shows the price in your currency, the length, and any free trial before you confirm. Payment is charged to your Apple ID. {OPERATOR} does not see your card number.
+  </p>
+  <p>
+    The plan renews unless you cancel at least 24 hours before the period ends. The price and the renewal terms on the confirmation screen are the ones that apply.
+  </p>
+
+  <h2>Restore purchases</h2>
+  <p>
+    Pro follows the Apple ID that bought it. There is no SundayStroke login to sign in to.
+  </p>
+  <p>
+    On the iPhone or iPad where you want Pro, open {APP_NAME} and choose Restore Purchases. The app asks Apple whether that Apple ID has an active Golf GPS Pro subscription, and turns Pro back on when Apple says it does. Use the same Apple ID you subscribed with. If restore still does not find the plan, email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> from an address you can read, and say which device you subscribed on. Do not send a password.
+  </p>
+
+  <h2>Cancelling</h2>
+  <p>
+    Golf GPS Pro is billed by Apple, so it is cancelled in your Apple ID settings, not by emailing us. We cannot cancel it for you.
+  </p>
+  <ol>
+    <li>Open Settings on your iPhone or iPad.</li>
+    <li>Tap your name at the top.</li>
+    <li>Tap Subscriptions.</li>
+    <li>Tap Golf GPS Pro, then Cancel Subscription.</li>
+  </ol>
+  <p>
+    You can also open the App Store, tap your picture, and then Subscriptions. Cancel at least 24 hours before the period ends if you do not want the next charge. You keep Pro until the time you already paid for runs out. Deleting the app does not cancel the subscription.
+  </p>
+
+  <h2>Privacy and terms</h2>
+  <p>
+    The <a href="/privacy-policy/">privacy policy</a> describes what the app and this website handle. The <a href="/terms-of-service/">terms of service</a> cover the license, the subscription, and the limits on distances and the handicap estimate. The App Store download is also under <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple’s standard license</a>.
+  </p>
+</LegalPage>

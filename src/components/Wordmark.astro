@@ -1,0 +1,19 @@
+---
+interface Props {
+  size: 'nav' | 'footer';
+}
+
+const { size } = Astro.props;
+const textSize = size === 'nav' ? 'text-[22px]' : 'text-[26px]';
+---
+<a
+  href="/"
+  class:list={[
+    'ss-wordmark inline-flex items-baseline gap-1.5 rounded-sm text-ice',
+    textSize,
+    size === 'footer' && 'self-start',
+  ]}
+>
+  SundayStroke
+  <span class="font-mono text-[11px] font-medium tracking-[0.08em] text-volt">GPS</span>
+</a>

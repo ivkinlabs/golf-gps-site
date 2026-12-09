@@ -8,30 +8,74 @@ interface Props {
 }
 
 const { video } = Astro.props;
-const poster = await getImage({ src: video.poster, width: 760, format: 'webp', quality: 82 });
+const poster = await getImage({ src: video.poster, width: 640, format: 'webp', quality: 76 });
+const sources = JSON.stringify(video.sources);
 ---
 <MediaFrame>
-  <img
-    class="hidden w-full h-auto motion-reduce:block"
-    src={poster.src}
-    width={video.width}
-    height={video.height}
-    alt={video.posterAlt}
-    loading="eager"
-    decoding="async"
-  />
-  <video
-    class="block w-full h-auto motion-reduce:hidden"
-    width={video.width}
-    height={video.height}
-    poster={poster.src}
-    aria-label={video.label}
-    autoplay
-    muted
-    loop
-    playsinline
-    preload="auto"
-  >
-    <source src={video.src} type={video.type} />
-  </video>
+  <div class="relative">
+    <img
+      class="block h-auto w-full"
+      src={poster.src}
+      width={poster.attributes.width}
+      height={poster.attributes.height}
+      alt={video.posterAlt}
+      fetchpriority="high"
+      loading="eager"
+      decoding="async"
+    />
+    <video
+      class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-0 motion-reduce:hidden"
+      muted
+      loop
+      playsinline
+      preload="none"
+      aria-hidden="true"
+      data-hero-video
+      data-sources={sources}
+    />
+  </div>
 </MediaFrame>
+
+<script>
+  interface HeroSource {
+    src: string;
+    type: string;
+  }
+
+  function heroSources(raw: string): HeroSource[] {
+    const parsed: unknown = JSON.parse(raw);
+    if (!Array.isArray(parsed)) throw new Error('Hero video sources are missing');
+    return parsed.map((entry: unknown) => {
+      if (typeof entry !== 'object' || entry === null || !('src' in entry) || !('type' in entry)) {
+        throw new Error('Hero video source is invalid');
+      }
+      const { src, type } = entry;
+      if (typeof src !== 'string' || typeof type !== 'string') throw new Error('Hero video source is invalid');
+      return { src, type };
+    });
+  }
+
+  function startHeroVideo(): void {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const video = document.querySelector<HTMLVideoElement>('[data-hero-video]');
+    const raw = video?.dataset.sources;
+    if (!video || raw === undefined) return;
+
+    for (const source of heroSources(raw)) {
+      const element = document.createElement('source');
+      element.src = source.src;
+      element.type = source.type;
+      video.append(element);
+    }
+
+    const reveal = (): void => {
+      video.classList.remove('opacity-0');
+    };
+    video.addEventListener('playing', reveal, { once: true });
+    video.load();
+    video.play().catch(() => {});
+  }
+
+  if (document.readyState === 'complete') startHeroVideo();
+  else window.addEventListener('load', startHeroVideo, { once: true });
+</script>

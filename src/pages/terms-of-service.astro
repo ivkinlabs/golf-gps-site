@@ -1,63 +1,103 @@
 ---
 import LegalPage from '../components/LegalPage.astro';
+import {
+  APP_NAME,
+  APPLE_STANDARD_EULA_URL,
+  BRAND_HOME_URL,
+  OPERATOR,
+  PRO_ANNUAL_USD,
+  PRO_MONTHLY_USD,
+  SITE_URL,
+  SUPPORT_EMAIL,
+} from '../data/site';
 ---
-<LegalPage pageTitle="Terms of Service · Golf GPS" description="Terms governing your use of the Golf GPS app and website." title="Terms of" accent="Service." lastUpdated="May 21, 2026">
-  <h2>1. Agreement to Terms</h2>
+<LegalPage
+  pageTitle={`Terms of Service · ${APP_NAME}`}
+  description={`Terms for ${APP_NAME} and the ${SITE_URL} website, including the Golf GPS Pro subscription.`}
+  title="Terms of"
+  accent="Service."
+  lastUpdated="December 9, 2026"
+  eyebrow="Legal"
+>
   <p>
-    By accessing or using the Golf GPS mobile application and website, you agree to be bound by these Terms of Service and all applicable laws and regulations. If you do not agree with any of these terms, you are prohibited from using the app.
+    These terms are between you and {OPERATOR}. They cover {APP_NAME} on iPhone and iPad, and the website {SITE_URL}. They do not replace Apple’s license for the download.
   </p>
 
-  <h2>2. Use License</h2>
+  <h2>1. The App Store license</h2>
   <p>
-    Permission is granted to download and use the Golf GPS mobile application on your personal devices subject to the following conditions:
+    You download the app from the App Store. The app is licensed, not sold. Apple’s Licensed Application End User License Agreement applies to that download:
+    <a href={APPLE_STANDARD_EULA_URL}>Apple’s standard end user license</a>.
+  </p>
+  <p>
+    These terms add the product rules below. Where Apple’s license must control, it controls. Apple is not a party to these terms. Apple is the store, and Apple processes payment for Golf GPS Pro.
+  </p>
+
+  <h2>2. The app</h2>
+  <p>
+    {APP_NAME} shows GPS distances on a golf course and keeps a scorecard. You can use it without creating an account. Rounds are stored on your device. GPS yardage, the scorecard, round history, and sharing a finished round as an image are free. The app does not show ads.
+  </p>
+  <p>
+    Distances and course maps are estimates for convenience while you play. They can be wrong when the location fix is weak, the map is off, or the pin has moved. They are not a surveying instrument, and they are not for navigation on roads. You are responsible for playing safely, for the rules of the course, and for the shots you hit.
+  </p>
+
+  <h2>3. Golf GPS Pro</h2>
+  <p>
+    Golf GPS Pro is an optional auto-renewable subscription. It adds an estimated handicap and its trend, stats across your rounds, and shot tracking. The handicap figure is an estimate from the rounds on your device and the rating and slope of the tees you played. It is not an official handicap index from a golf association.
+  </p>
+  <p>
+    On the United States App Store, Golf GPS Pro Monthly is {PRO_MONTHLY_USD} and Golf GPS Pro Annual is {PRO_ANNUAL_USD}. Apple shows the price in your local currency, the length of the plan, and any free trial before you confirm. The price Apple shows at confirmation is the price you pay.
   </p>
   <ul>
-    <li>The app is licensed, not sold, to you for use strictly in accordance with this agreement.</li>
-    <li>You shall not modify, distribute, transmit, display, perform, reproduce, publish, license, create derivative works from, transfer, or sell any information, software, products or services obtained from the app.</li>
-    <li>You shall not use the app in a manner that exceeds reasonable use.</li>
-    <li>Your license to use the app is subject to your compliance with these Terms.</li>
+    <li>Payment is charged to your Apple ID when you confirm the purchase.</li>
+    <li>The plan renews for the same length unless you turn off auto-renew at least 24 hours before the current period ends.</li>
+    <li>Apple charges the renewal to your Apple ID within the 24 hours before the period ends.</li>
+    <li>You manage and cancel the plan in Settings, under your Apple ID, then Subscriptions. Deleting the app does not cancel the plan. We cannot cancel it for you.</li>
+    <li>If Apple offers a free trial, any unused portion is forfeited when you buy a subscription, under Apple’s rules. A trial, if there is one, is shown in the app before you buy.</li>
   </ul>
-
-  <h2>3. User Content</h2>
   <p>
-    Our app may allow you to post, link, store, share and otherwise make available information, text, graphics, or other material. You are responsible for the content that you post, including its legality, reliability, and appropriateness.
+    Pro follows the Apple ID that bought it. There is no separate SundayStroke sign-in. On a device signed in with that Apple ID, choose Restore Purchases in the app and it asks Apple whether the plan is active. Steps are on the <a href="/support/">support page</a>.
   </p>
 
-  <h2>4. Accuracy of Information</h2>
+  <h2>4. Acceptable use</h2>
   <p>
-    While we strive to provide accurate GPS data and golf course information, we cannot guarantee the accuracy, completeness, or reliability of any content or data. Any reliance on such material is at your own risk.
+    Use the app and this website for your own golf. Do not try to break, scrape, or disrupt them, and do not misuse someone else’s device or Apple ID. Course maps and the app are licensed for you to play, not sold, and you may not resell or redistribute them.
   </p>
 
-  <h2>5. Subscription and Billing</h2>
+  <h2>5. The website</h2>
   <p>
-    Some features may require a subscription. By subscribing, you agree to pay subscription fees as they become due. Subscriptions automatically renew unless cancelled at least 24 hours before the end of the current period. Manage subscriptions through your app-store account settings.
+    {SITE_URL} describes the app. Support is at <a href="/support/">{SITE_URL}/support/</a>, and the contact email is <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>. Other SundayStroke apps, including Tracer, are described at <a href={BRAND_HOME_URL}>sundaystroke.com</a> and have their own terms.
   </p>
 
-  <h2>6. Disclaimer</h2>
+  <h2>6. Privacy</h2>
   <p>
-    The app and all content is provided on an &ldquo;as is&rdquo; and &ldquo;as available&rdquo; basis without warranties of any kind. We do not warrant that the app will be uninterrupted or error-free, that defects will be corrected, or that the app is free of viruses or other harmful components.
+    The <a href="/privacy-policy/">privacy policy</a> describes the information the app and this website handle. It is part of the deal between you and {OPERATOR}.
   </p>
 
-  <h2>7. Limitation of Liability</h2>
+  <h2>7. Disclaimer</h2>
   <p>
-    In no event shall Golf GPS, its officers, directors, employees, or agents be liable for any indirect, incidental, special, consequential or punitive damages, including without limitation, loss of profits, data, use, goodwill, or other intangible losses, resulting from your access to or use of or inability to access or use the app.
+    The app, the course information, and this website are provided as is and as available. We do not warrant that a distance is exact, that a course map is complete, that the app is uninterrupted, or that a handicap estimate matches an official index. Some places do not allow certain warranties to be excluded. In those places, the exclusions apply only as far as the law allows.
   </p>
 
-  <h2>8. Governing Law</h2>
+  <h2>8. Liability</h2>
   <p>
-    These Terms shall be governed and construed in accordance with the laws of the United States, without regard to its conflict of law provisions.
+    To the extent the law allows, {OPERATOR} is not liable for indirect, incidental, special, or consequential damages, including a lost round or a score you dispute. To the extent the law allows, our total liability for a claim about the app or this website is limited to the amount you paid for Golf GPS Pro in the subscription period in which the claim arose.
+  </p>
+  <p>
+    Nothing in these terms limits liability that cannot legally be limited. That includes liability for death or personal injury caused by negligence where the law forbids a limit, and any consumer right that cannot be waived. If you are a consumer in the European Union or the United Kingdom, you keep the mandatory protections of the law of your country of residence.
   </p>
 
-  <h2>9. Changes to Terms</h2>
+  <h2>9. Law and changes</h2>
   <p>
-    We reserve the right, at our sole discretion, to modify or replace these Terms at any time. We will provide notice of any changes by posting the new Terms on this page. Continued use after such changes constitutes acceptance of the new Terms.
+    These terms are governed by the laws of the United States, excluding conflict-of-law rules, except that mandatory consumer protections in your country of residence still apply. These terms do not require arbitration, and they do not take away a right to bring a claim in a court that has authority over you where the law gives you that right.
+  </p>
+  <p>
+    We may update these terms by posting a new version on this page with a new date. If you keep using the app after that date, the new terms apply to that later use. A copy you already downloaded remains under Apple’s license as well.
   </p>
 
-  <h2>10. Contact Us</h2>
+  <h2>10. Contact</h2>
   <p>
-    If you have any questions about these Terms, please contact us:
-  </p>
-  <p>
-    <strong>Email:</strong> <a href="mailto:legal@golfgps.ai">legal@golfgps.ai</a>
+    {OPERATOR}<br />
+    Email: <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a><br />
+    Support: <a href="/support/">{SITE_URL}/support/</a>
   </p>
 </LegalPage>

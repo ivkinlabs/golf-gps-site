@@ -5,14 +5,18 @@ import Hero from '../components/Hero.astro';
 import Spotlight from '../components/Spotlight.astro';
 import Extras from '../components/Extras.astro';
 import PlanTable from '../components/PlanTable.astro';
-import Testimonials from '../components/Testimonials.astro';
 import CTA from '../components/CTA.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { FEATURES } from '../data/features';
+import { softwareApplicationLd } from '../data/structuredData';
+
+if (Astro.site === undefined) throw new Error('astro.config site is required');
+const structuredData = softwareApplicationLd(Astro.site);
 ---
 <Layout
-  title="Golf GPS · Rangefinder, Scorecard, Shot Tracking"
-  description="Live GPS yardage on a satellite view of every hole, a scorecard that keeps up, shot tracking and a handicap estimate. Free on iPhone, no ads."
+  title="SundayStroke GPS & Scorecard · Live yardage on iPhone"
+  description="SundayStroke GPS & Scorecard shows live yardage on every hole and keeps your scorecard as you walk. Free on iPhone and iPad, no ads."
+  structuredData={structuredData}
 >
   <NavBar />
   <main>
@@ -26,7 +30,6 @@ import { FEATURES } from '../data/features';
     ))}
     <Extras />
     <PlanTable />
-    <Testimonials />
     <CTA />
   </main>
   <SiteFooter />

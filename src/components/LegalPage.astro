@@ -10,16 +10,17 @@ interface Props {
   title: string;
   accent: string;
   lastUpdated: string;
+  eyebrow: string;
 }
 
-const { pageTitle, description, title, accent, lastUpdated } = Astro.props;
+const { pageTitle, description, title, accent, lastUpdated, eyebrow } = Astro.props;
 ---
 <Layout title={pageTitle} description={description}>
   <NavBar />
   <main class="ss-ground pb-24 pt-36">
     <div class="container max-w-3xl">
       <div class="mb-12 flex flex-col gap-5">
-        <span class="ss-eyebrow">Legal</span>
+        <span class="ss-eyebrow">{eyebrow}</span>
         <SectionHeading level="h1" size="page" glow={false} title={title} accent={accent} />
         <p class="ss-tag text-mist">Last updated · {lastUpdated}</p>
       </div>
@@ -29,7 +30,7 @@ const { pageTitle, description, title, accent, lastUpdated } = Astro.props;
         prose-h2:text-sheet-title prose-h2:mt-12 prose-h2:mb-4
         prose-p:text-body prose-p:text-mist
         prose-strong:text-ice prose-strong:font-semibold
-        prose-a:text-volt prose-a:no-underline hover:prose-a:underline
+        prose-a:text-volt prose-a:underline prose-a:decoration-volt/70 prose-a:underline-offset-2 hover:prose-a:decoration-volt
         prose-li:text-body prose-li:text-mist prose-li:marker:text-volt">
         <slot />
       </div>
