@@ -1,4 +1,4 @@
-export const SITEMAP_PATHS: readonly string[] = ['/', '/privacy-policy/', '/terms-of-service/'];
+export const SITEMAP_PATHS: readonly string[] = ['/', '/privacy-policy/', '/support/', '/terms-of-service/'];
 
 export function sitemapXml(site: URL): string {
   const urls = SITEMAP_PATHS.map((path) => `  <url><loc>${new URL(path, site).href}</loc></url>`).join('\n');

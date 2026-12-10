@@ -1,7 +1,8 @@
 import type { NavLink } from '../types/navigation';
 import { FEATURES } from './features';
 
-export const LEGAL_LINKS: readonly NavLink[] = [
+export const HELP_LINKS: readonly NavLink[] = [
+  { href: '/support/', label: 'Support' },
   { href: '/privacy-policy/', label: 'Privacy policy' },
   { href: '/terms-of-service/', label: 'Terms of service' },
 ];
@@ -10,6 +11,7 @@ export const NAV_LINKS: readonly NavLink[] = [
   { href: `/#${FEATURES[0].id}`, label: 'Features' },
   { href: '/#pro', label: 'Pro' },
   { href: '/#testimonials', label: 'Reviews' },
+  { href: '/support/', label: 'Support' },
   { href: '/privacy-policy/', label: 'Privacy' },
   { href: '/terms-of-service/', label: 'Terms' },
 ];

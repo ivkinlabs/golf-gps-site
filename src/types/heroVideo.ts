@@ -1,8 +1,12 @@
 import type { ImageMetadata } from 'astro';
 
-export interface HeroVideo {
+export interface HeroVideoSource {
   src: string;
-  type: 'video/mp4';
+  type: 'video/webm' | 'video/mp4';
+}
+
+export interface HeroVideo {
+  sources: readonly HeroVideoSource[];
   width: number;
   height: number;
   poster: ImageMetadata;

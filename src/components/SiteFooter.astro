@@ -1,6 +1,8 @@
 ---
 import FooterColumn from './FooterColumn.astro';
-import { LEGAL_LINKS, PRODUCT_LINKS } from '../data/navigation';
+import Wordmark from './Wordmark.astro';
+import { HELP_LINKS, PRODUCT_LINKS } from '../data/navigation';
+import { BRAND_HOME_URL, OPERATOR } from '../data/site';
 
 const currentYear = new Date().getFullYear();
 ---
@@ -8,18 +10,20 @@ const currentYear = new Date().getFullYear();
   <div class="container">
     <div class="mb-14 grid grid-cols-1 gap-10 md:grid-cols-12">
       <div class="flex flex-col gap-4 md:col-span-6">
-        <a href="/" class="ss-wordmark self-start rounded-sm text-[26px] text-ice">Golf GPS</a>
+        <Wordmark size="footer" />
         <p class="max-w-sm text-subhead text-mist">
-          Precision distance and course management for golfers of every level.
+          SundayStroke GPS &amp; Scorecard is the on-course app: live yardage and a scorecard on iPhone and iPad.
+          <a href={BRAND_HOME_URL} class="rounded-sm text-volt underline decoration-volt/60 underline-offset-2">SundayStroke</a>
+          is home to the apps, including Tracer.
         </p>
       </div>
 
       <FooterColumn heading="Product" links={PRODUCT_LINKS} />
-      <FooterColumn heading="Legal" links={LEGAL_LINKS} />
+      <FooterColumn heading="Help" links={HELP_LINKS} />
     </div>
 
     <div class="flex flex-col items-center justify-between gap-3 border-t border-line pt-6 md:flex-row">
-      <p class="text-caption text-mist">© {currentYear} Golf GPS · All rights reserved</p>
+      <p class="text-caption text-mist">© {currentYear} {OPERATOR} · All rights reserved</p>
       <p class="text-caption text-mist">This site counts visits without cookies and collects no personal data.</p>
       <p class="text-caption text-mist">Made for the love of the game</p>
     </div>

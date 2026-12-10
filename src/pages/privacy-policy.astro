@@ -1,73 +1,101 @@
 ---
 import LegalPage from '../components/LegalPage.astro';
+import { APP_NAME, BRAND_HOME_URL, OPERATOR, PRO_ANNUAL_USD, PRO_MONTHLY_USD, SITE_URL, SUPPORT_EMAIL } from '../data/site';
 ---
-<LegalPage pageTitle="Privacy Policy · Golf GPS" description="How Golf GPS collects, uses, and protects your personal data." title="Privacy" accent="Policy." lastUpdated="May 21, 2026">
+<LegalPage
+  pageTitle={`Privacy Policy · ${APP_NAME}`}
+  description={`How ${OPERATOR} handles information for ${APP_NAME} and ${SITE_URL}.`}
+  title="Privacy"
+  accent="Policy."
+  lastUpdated="December 9, 2026"
+  eyebrow="Legal"
+>
   <p>
-    Welcome to Golf GPS. We respect your privacy and are committed to protecting your personal data.
-    This policy will tell you how we look after your data when you use our app and website, and your rights under the law.
+    {OPERATOR} makes {APP_NAME}, the golf app for iPhone and iPad, and this website at {SITE_URL}. This policy describes the information the app and this website handle. It does not cover other SundayStroke apps. Those are described at <a href={BRAND_HOME_URL}>sundaystroke.com</a>.
+  </p>
+  <p>
+    Questions about privacy go to <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
   </p>
 
-  <h2>1. Introduction</h2>
+  <h2>1. The short version</h2>
   <p>
-    We respect your privacy and are committed to protecting your personal data. This privacy policy will inform you about how we look after your personal data when you use our app and website, and tell you about your privacy rights and how the law protects you.
+    The app works without an account. Scores and round history stay on your device. If you buy Golf GPS Pro, Apple bills the subscription. This website does not ask you to sign up. We do not sell personal information, and the app does not show ads.
   </p>
 
-  <h2>2. The Data We Collect</h2>
+  <h2>2. Information stored on your device</h2>
   <p>
-    We may collect, use, store and transfer different kinds of personal data about you, grouped as follows:
+    The app saves your rounds, scores, tee selection, and any shots you choose to mark, on the iPhone or iPad you play with. That history is there so you can open a past round without creating an account with us. You delete it by deleting rounds in the app, or by deleting the app. We do not keep an account database of your rounds.
   </p>
+
+  <h2>3. Location</h2>
+  <p>
+    The app uses your device location to show distances on the course, to list courses near you, and to keep a round available, including on the Lock Screen. The App Store listing states that the app may use location even when it is not open, which can use more battery. You control location access in iOS Settings.
+  </p>
+  <p>
+    We use location to operate those features. We do not sell it, and we do not use it for advertising. To show courses near you, the app requests course maps from our course service. Recent courses are kept on your device so a round can continue when that service cannot be reached.
+  </p>
+
+  <h2>4. Purchases</h2>
+  <p>
+    Golf GPS Pro is an optional auto-renewable subscription sold through Apple In-App Purchase. On the United States App Store the monthly plan is {PRO_MONTHLY_USD} and the annual plan is {PRO_ANNUAL_USD}. The price you pay is the price Apple shows, in your currency, before you confirm.
+  </p>
+  <p>
+    Apple processes the payment. We do not receive your card number. Apple tells the app whether the Apple ID on the device has an active plan, so Pro can turn on and so Restore Purchases can work. How to cancel is on the <a href="/support/">support page</a>.
+  </p>
+
+  <h2>5. Feedback and email</h2>
+  <p>
+    If you email {SUPPORT_EMAIL}, or send feedback from the app, we receive the message you chose to send, including the address you wrote from, so we can reply. We keep those messages long enough to handle the request and to meet any legal duty to retain them, and then we delete them.
+  </p>
+
+  <h2>6. Diagnostics and the App Store privacy label</h2>
+  <p>
+    The App Store privacy details for this app list purchases, location, contact information, identifiers, usage data, and diagnostics among data that may be collected and linked to you. They also list location and diagnostics, including crash data and performance data, among data that may be collected but not linked to you. What is actually sent depends on the features you use.
+  </p>
+  <p>
+    We use those categories to run the app, to provide Pro, to restore a purchase, to answer you, and to find crashes. We do not use them to advertise to you, and we do not sell personal information. We do not ask you to create an account identifier. A purchase can still be tied to your Apple ID, because that is how Apple delivers a subscription.
+  </p>
+
+  <h2>7. This website</h2>
+  <p>
+    {SITE_URL} is a static site. It has no accounts. It counts visits with Cloudflare Web Analytics, which does not use cookies and is not used to build a profile of you. The host also handles the ordinary request log of a website. If you email us, the feedback section above applies.
+  </p>
+
+  <h2>8. Sharing a round</h2>
+  <p>
+    If you share a finished round, you send an image through the iOS share sheet to the person or app you pick. We do not run a public feed of rounds. Delivery after you share is between you and the destination you chose.
+  </p>
+
+  <h2>9. Who else handles information</h2>
+  <p>
+    Apple processes App Store purchases under Apple’s terms. Our course service receives the request needed to return course maps. Cloudflare processes the cookieless visit count described above. We also share information if the law requires it, or to protect the security of the app and this website.
+  </p>
+
+  <h2>10. Children</h2>
+  <p>
+    The app is rated 4+ on the App Store. It is a golf tool for a general audience. We do not knowingly collect personal information from children. If you believe a child has sent us personal information, email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> and we will delete it.
+  </p>
+
+  <h2>11. Your choices and rights</h2>
   <ul>
-    <li><strong>Identity Data</strong> — first name, last name, username, or similar identifier.</li>
-    <li><strong>Contact Data</strong> — email address and telephone numbers.</li>
-    <li><strong>Technical Data</strong> — IP address, login data, browser type and version, time zone, device information.</li>
-    <li><strong>Profile Data</strong> — username, password, preferences, feedback.</li>
-    <li><strong>Usage Data</strong> — information about how you use our app and website.</li>
-    <li><strong>Location Data</strong> — current location when using GPS features of our app.</li>
+    <li>Location is controlled in iOS Settings. Ending a round stops the round’s location use.</li>
+    <li>A subscription is cancelled in your Apple ID settings. We cannot cancel an Apple subscription for you.</li>
+    <li>Rounds stored on your device are deleted in the app, or when you delete the app.</li>
+    <li>Email and in-app feedback are deleted when you ask us to delete them, except where we have to keep a message for a legal duty.</li>
   </ul>
-
-  <h2>3. How We Use Your Data</h2>
   <p>
-    We will only use your personal data when the law allows us to. Most commonly:
-  </p>
-  <ul>
-    <li>To provide and maintain our service.</li>
-    <li>To notify you about changes to our service.</li>
-    <li>To allow you to participate in interactive features.</li>
-    <li>To provide customer support.</li>
-    <li>To gather analysis or valuable information so that we can improve our service.</li>
-    <li>To monitor the usage of our service.</li>
-    <li>To detect, prevent and address technical issues.</li>
-  </ul>
-
-  <h2>4. Data Security</h2>
-  <p>
-    We have put in place appropriate security measures to prevent your personal data from being accidentally lost, used or accessed in an unauthorised way, altered or disclosed. Access is limited to those employees, agents, contractors and other third parties who have a business need to know.
+    Depending on where you live, including in the European Economic Area and the United Kingdom, you may have rights to access, correct, or delete personal information you have given us, to object to or restrict certain processing, and to complain to a data protection authority. Email us and we will honor the requests the law requires. Because rounds stay on your device, we usually cannot retrieve a copy of a round from our side.
   </p>
 
-  <h2>5. Data Retention</h2>
+  <h2>12. Security and changes</h2>
   <p>
-    We retain your personal data only for as long as necessary to fulfil the purposes we collected it for, including for the purposes of satisfying any legal, accounting, or reporting requirements.
+    We take reasonable care with the email and feedback we hold. Sending an email is not perfectly secure. If this policy changes, we will post the new version on this page and change the date above.
   </p>
 
-  <h2>6. Your Legal Rights</h2>
+  <h2>13. Contact</h2>
   <p>
-    Under certain circumstances, you have rights under data protection laws in relation to your personal data, including the right to:
-  </p>
-  <ul>
-    <li>Request access to your personal data.</li>
-    <li>Request correction of your personal data.</li>
-    <li>Request erasure of your personal data.</li>
-    <li>Object to processing of your personal data.</li>
-    <li>Request restriction of processing your personal data.</li>
-    <li>Request transfer of your personal data.</li>
-    <li>Withdraw consent.</li>
-  </ul>
-
-  <h2>7. Contact Us</h2>
-  <p>
-    If you have any questions about this privacy policy or our privacy practices, please contact us:
-  </p>
-  <p>
-    <strong>Email:</strong> <a href="mailto:privacy@golfgps.ai">privacy@golfgps.ai</a>
+    {OPERATOR}<br />
+    Email: <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a><br />
+    Support: <a href="/support/">{SITE_URL}/support/</a>
   </p>
 </LegalPage>

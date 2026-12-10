@@ -44,7 +44,10 @@ describe('app images', () => {
     expect(readdirSync(SCREENSHOT_DIR).sort()).toEqual([...shown].sort());
   });
 
-  it('serves the hero video from public', () => {
-    expect(existsSync(join(PUBLIC_DIR, HERO_VIDEO.src))).toBe(true);
+  it('serves every hero video source from public', () => {
+    const sources = HERO_VIDEO.sources.map((source) => source.src);
+    expect(sources).toContain('/video/hero-flight.webm');
+    expect(sources).toContain('/video/hero-flight.mp4');
+    for (const src of sources) expect(existsSync(join(PUBLIC_DIR, src))).toBe(true);
   });
 });

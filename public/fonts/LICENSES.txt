@@ -1,0 +1,9 @@
+Geist
+Copyright (c) Vercel, Inc.
+SIL Open Font License, Version 1.1
+https://github.com/vercel/geist-font
+
+Unbounded
+Copyright 2022 The Unbounded Project Authors
+SIL Open Font License, Version 1.1
+https://github.com/googlefonts/unbounded

@@ -1,6 +1,7 @@
 ---
+import Wordmark from './Wordmark.astro';
 import { NAV_LINKS } from '../data/navigation';
-import { APP_STORE_URL } from '../data/campaigns';
+import { STORE_CAMPAIGN_URL } from '../data/site';
 ---
 <header
   id="site-nav"
@@ -8,13 +9,13 @@ import { APP_STORE_URL } from '../data/campaigns';
   class="fixed left-0 right-0 top-0 z-50 border-b border-transparent py-5 transition-[padding,background-color,border-color] duration-300 data-[scrolled=true]:border-line data-[scrolled=true]:py-3 data-[scrolled=true]:ss-glass"
 >
   <div class="container flex items-center justify-between gap-8">
-    <a href="/" class="ss-wordmark rounded-sm text-[22px] text-ice">Golf GPS</a>
+    <Wordmark size="nav" />
 
     <nav class="hidden items-center gap-7 md:flex">
       {NAV_LINKS.map((link) => (
         <a href={link.href} class="ss-link rounded-sm text-chip font-medium">{link.label}</a>
       ))}
-      <a href={APP_STORE_URL} class="ss-btn ss-btn--secondary ss-btn--compact">Download</a>
+      <a href={STORE_CAMPAIGN_URL} class="ss-btn ss-btn--secondary ss-btn--compact">Download</a>
     </nav>
 
     <button
@@ -50,7 +51,7 @@ import { APP_STORE_URL } from '../data/campaigns';
         >{link.label}</a>
       ))}
       <div class="pb-4 pt-3">
-        <a href={APP_STORE_URL} class="ss-btn ss-btn--primary w-full">Download</a>
+        <a href={STORE_CAMPAIGN_URL} class="ss-btn ss-btn--primary w-full">Download</a>
       </div>
     </nav>
   </div>
