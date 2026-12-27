@@ -33,7 +33,7 @@ describe('site identity', () => {
     expect(APP_NAME).toBe('SundayStroke GPS & Scorecard');
     expect(SUPPORT_EMAIL).toBe('a@ivkin.dev');
     expect(BRAND_HOME_URL).toBe('https://sundaystroke.com');
-    expect(SMART_APP_BANNER).toBe('app-id=6762449303');
+    expect(SMART_APP_BANNER).toBe('app-id=6762449303, affiliate-data=pt=128684569&ct=web-gps-site');
   });
 
   it('links support from the nav and the footer, and keeps the reviews section', () => {
