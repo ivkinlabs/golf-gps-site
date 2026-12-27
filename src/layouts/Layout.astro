@@ -58,5 +58,11 @@ const jsonLd = structuredData === undefined ? undefined : jsonLdScript(structure
   <body>
     <slot />
     <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={beaconConfig}></script>
+    <script>
+      import { SITE_ANALYTICS } from '../data/siteAnalytics';
+      import { startSiteAnalytics } from '../lib/startSiteAnalytics';
+
+      startSiteAnalytics(SITE_ANALYTICS);
+    </script>
   </body>
 </html>
